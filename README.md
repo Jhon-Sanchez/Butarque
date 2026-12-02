@@ -66,6 +66,7 @@ Para ejecutar la aplicación hay que seguir estos pasos:
 ## Autores
 
 Proyecto realizado en grupo por alumnos de segundo curso del ciclo de Desarrollo de Aplicaciones Multiplataforma (DAM).
+Jhon Sánchez Ospina, Joaquín Morales Bermúdez, Aaron Hernández Montero, Marcos Calvo Rodríguez
 
 ## Módulo
 

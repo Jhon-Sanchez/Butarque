@@ -1,6 +1,15 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+}
+
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) {
+        load(file.inputStream())
+    }
 }
 
 android {
@@ -21,6 +30,24 @@ android {
 
     buildTypes {
         release {
+    signingConfigs {
+        create("release") {
+            storeFile = rootProject.file(
+                localProperties.getProperty("storeFile")
+                    ?: throw GradleException("Falta storeFile en local.properties")
+            )
+            storePassword = localProperties.getProperty("storePassword")
+                ?: throw GradleException("Falta storePassword en local.properties")
+            keyAlias = localProperties.getProperty("keyAlias")
+                ?: throw GradleException("Falta keyAlias en local.properties")
+            keyPassword = localProperties.getProperty("keyPassword")
+                ?: throw GradleException("Falta keyPassword en local.properties")
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.getByName("release")
             optimization {
                 enable = false
             }
