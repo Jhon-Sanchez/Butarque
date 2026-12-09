@@ -1,3 +1,4 @@
+
 package butarque.com.ui.theme.composables
 
 import androidx.compose.foundation.Image
@@ -17,16 +18,34 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import butarque.com.R
 
+/**
+ * Crea la tarjeta correspondiente a la sección de Yacimientos
+ * arqueológicos y vestigios históricos de Butarque.
+ *
+ * Muestra una imagen representativa, el nombre de la categoría,
+ * una descripción y el número de puntos disponibles en el mapa.
+ *
+ * La tarjeta forma parte de la pantalla principal de la aplicación
+ * Mapa vivo de Butarque y utiliza Jetpack Compose para construir
+ * sus diferentes elementos visuales.
+ */
 @Preview(showBackground = true)
 @Composable
 fun Seccion1() {
+
+    // Contenedor principal de la tarjeta.
+    // Organiza los elementos verticalmente y establece
+    // el fondo, los bordes redondeados y el espacio interior.
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .background(Color(0xFFFFFDE7), RoundedCornerShape(16.dp))
             .padding(16.dp)
     ) {
-        // 1. Imagen de la capa
+
+        // Imagen representativa de los yacimientos arqueológicos.
+        // Se carga desde la carpeta drawable mediante painterResource.
+        // ContentScale.Crop adapta la imagen al espacio disponible.
         Image(
             painter = painterResource(id = R.drawable.img_yacimiento),
             contentDescription = "Ilustración de yacimientos arqueológicos y vestigios históricos en Butarque",
@@ -36,7 +55,8 @@ fun Seccion1() {
                 .height(125.dp)
         )
 
-        // 2. Autoría de la imagen
+        // Indica la autoría de la ilustración utilizada
+        // en esta sección, identificándola como un dibujo propio.
         Text(
             text = "Imagen: dibujo propio",
             fontSize = 12.sp,
@@ -44,7 +64,9 @@ fun Seccion1() {
             modifier = Modifier.padding(top = 4.dp)
         )
 
-        // 3. Nombre corto de la capa
+        // Muestra el nombre corto de la categoría.
+        // Se utiliza un tamaño de letra mayor y negrita
+        // para destacar el título dentro de la tarjeta.
         Text(
             text = "Yacimientos",
             fontSize = 22.sp,
@@ -52,14 +74,17 @@ fun Seccion1() {
             modifier = Modifier.padding(top = 4.dp)
         )
 
-        // 4. Nombre completo de la capa
+        // Presenta el nombre completo de la sección,
+        // especificando el tema histórico que contiene.
         Text(
             text = "Yacimientos arqueológicos y vestigios históricos",
             fontSize = 14.sp,
             modifier = Modifier.padding(top = 2.dp)
         )
 
-        // 5. Frase propia
+        // Incluye una breve descripción de la categoría.
+        // Su objetivo es explicar al usuario el contenido
+        // de la sección y presentar su temática.
         Text(
             text = "Descubre la historia oculta y los orígenes antiguos de nuestro barrio.",
             fontSize = 14.sp,
@@ -67,7 +92,8 @@ fun Seccion1() {
             modifier = Modifier.padding(top = 4.dp)
         )
 
-        // 6. Número de puntos
+        // Indica la cantidad de puntos asociados a esta categoría.
+        // Permite al usuario conocer cuántos lugares puede consultar.
         Text(
             text = "5 puntos en el mapa",
             fontSize = 14.sp,
@@ -75,7 +101,9 @@ fun Seccion1() {
             modifier = Modifier.padding(top = 4.dp, bottom = 8.dp)
         )
 
-        // 7. Botón "Ver puntos"
+        // Botón que representa el acceso a los puntos de la sección.
+        // Actualmente no tiene ninguna acción programada,
+        // ya que el evento onClick está vacío.
         Button(onClick = { }) {
             Text(text = "Ver puntos")
         }
