@@ -17,6 +17,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import butarque.com.R
 
+/**
+ * Componente Composable que representa la **Sección 2: Industria** dentro del Mapa Vivo de Butarque.
+ *
+ * Muestra una tarjeta visual e informativa sobre el tejido productivo e industrial del barrio,
+ * incorporando una imagen de cabecera, la acreditación de autoría, títulos descriptivos,
+ * el conteo de puntos geolocalizados disponibles en el mapa y un botón para interactuar con ellos.
+ *
+ * @see butarque.com.ui.theme.composables.InicioScreen
+ */
 @Preview(showBackground = true)
 @Composable
 fun Seccion2() {
