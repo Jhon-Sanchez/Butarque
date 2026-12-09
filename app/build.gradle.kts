@@ -11,9 +11,22 @@ val localProperties = Properties().apply {
         load(file.inputStream())
     }
 }
+val releaseStoreFile = localProperties.getProperty("storeFile")
+val releaseStorePassword = localProperties.getProperty("storePassword")
+val releaseKeyAlias = localProperties.getProperty("keyAlias")
+val releaseKeyPassword = localProperties.getProperty("keyPassword")
+
+val hasReleaseSigning =
+            releaseStoreFile != null &&
+            releaseStoreFile.isNotBlank() &&
+            !releaseStorePassword.isNullOrBlank() &&
+            !releaseKeyAlias.isNullOrBlank() &&
+            !releaseKeyPassword.isNullOrBlank() &&
+            rootProject.file(releaseStoreFile).isFile
 
 android {
     namespace = "butarque.com"
+
     compileSdk {
         version = release(37)
     }
@@ -28,35 +41,33 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    buildTypes {
-        release {
     signingConfigs {
-        create("release") {
-            storeFile = rootProject.file(
-                localProperties.getProperty("storeFile")
-                    ?: throw GradleException("Falta storeFile en local.properties")
-            )
-            storePassword = localProperties.getProperty("storePassword")
-                ?: throw GradleException("Falta storePassword en local.properties")
-            keyAlias = localProperties.getProperty("keyAlias")
-                ?: throw GradleException("Falta keyAlias en local.properties")
-            keyPassword = localProperties.getProperty("keyPassword")
-                ?: throw GradleException("Falta keyPassword en local.properties")
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = rootProject.file(releaseStoreFile!!)
+                storePassword = releaseStorePassword!!
+                keyAlias = releaseKeyAlias!!
+                keyPassword = releaseKeyPassword!!
+            }
         }
     }
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("release")
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             optimization {
                 enable = false
             }
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
     buildFeatures {
         compose = true
     }

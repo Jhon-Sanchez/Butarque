@@ -17,3 +17,6 @@ local.properties
 app/*.jks
 
 .kotlin/
+
+# Configuración local de Android Studio
+/.idea/
